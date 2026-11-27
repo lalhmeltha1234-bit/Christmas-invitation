@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Christmas Question ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background: #fff8f9;
+}
+
+/* Full screen layout */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Top heading */
+
+.heading {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 30px 15px;
+    background: #25212a;
+    color: white;
+    font-size: clamp(23px, 5vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* Main question */
+
+.question {
+    color: #dc6479;
+    font-size: clamp(20px, 4vw, 29px);
+    margin-bottom: 30px;
+    margin-top: 85px;
+}
+
+/* Cute character */
+
+.character {
+    font-size: clamp(90px, 18vw, 150px);
+    margin: 15px 0 35px;
+    animation: cuteMove 2s infinite ease-in-out;
+    transform-origin: center;
+}
+
+@keyframes cuteMove {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatHeart 5s linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Buttons area */
+
+.button-area {
+    position: relative;
+    width: min(90vw, 450px);
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+}
+
+/* Button style */
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 38px;
+    font-size: 19px;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+#yesBtn {
+    background: #ed536b;
+    color: white;
+    font-weight: bold;
+    z-index: 5;
+    transform-origin: center;
+}
+
+#yesBtn:hover {
+    background: #d93655;
+}
+
+#noBtn {
+    background: white;
+    color: #d66b7d;
+    border: 1.5px solid #e6a3ae;
+    z-index: 10;
+}
+
+/* Success screen */
+
+.success {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #fff1f4;
+    z-index: 20;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.success h1 {
+    color: #e64d6a;
+    font-size: clamp(35px, 8vw, 60px);
+    margin-bottom: 25px;
+}
+
+.success p {
+    color: #a84c61;
+    font-size: clamp(19px, 4vw, 25px);
+    line-height: 1.7;
+}
+
+.success .emoji {
+    font-size: 100px;
+    animation: cuteMove 2s infinite ease-in-out;
+}
+
+@media (max-width: 480px) {
+    .heading {
+        padding: 24px 10px;
+    }
+
+    .button-area {
+        gap: 20px;
+    }
+
+    button {
+        padding: 13px 28px;
+        font-size: 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heading">
+        Will you Spend Christmas with ME?
+    </div>
+
+    <h2 class="question">
+        Will you go out with me? 🥺
+    </h2>
+
+    <div class="character" id="character">
+        🥺👉👈
+    </div>
+
+    <div class="button-area" id="buttonArea">
+
+        <button id="noBtn">
+            No 🙈
+        </button>
+
+        <button id="yesBtn" onclick="sayYes()">
+            Yes ❤️
+        </button>
+
+    </div>
+
+</div>
+
+<!-- YES answer screen -->
+
+<div class="success" id="success">
+
+    <div class="emoji">🥰💗</div>
+
+    <h1>YAYYYYY!!! ❤️</h1>
+
+    <p>
+        I knew you would say YES! 🥹
+        <br><br>
+        You just made my Christmas
+        extra special! 🎄
+        <br><br>
+        I can't wait to spend it with you. ❤️
+    </p>
+
+</div>
+
+<script>
+
+// Floating hearts animation
+
+const heartSymbols = ["❤️", "💕", "💗", "💖", "💘"];
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent =
+        heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 700);
+
+
+// No button and growing Yes button
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttonArea = document.getElementById("buttonArea");
+
+let noCount = 0;
+
+function moveNoButton() {
+
+    noCount++;
+
+    // Make YES button bigger every time NO is pressed
+
+    let growth = 1 + (noCount * 0.35);
+
+    yesBtn.style.transform = `scale(${growth})`;
+
+    // Move NO button to a random position
+
+    const area = buttonArea.getBoundingClientRect();
+
+    const maxX = Math.max(
+        0,
+        area.width - noBtn.offsetWidth
+    );
+
+    const maxY = Math.max(
+        0,
+        area.height - noBtn.offsetHeight
+    );
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    // Change the cute character
+
+    const characters = [
+        "🥺👉👈",
+        "🥹💗",
+        "🐻💕",
+        "🥺💖",
+        "😽❤️"
+    ];
+
+    document.getElementById("character").textContent =
+        characters[Math.min(noCount, characters.length - 1)];
+}
+
+// On computer, move when mouse approaches NO
+
+noBtn.addEventListener("pointerenter", function(event) {
+
+    if (event.pointerType === "mouse") {
+        moveNoButton();
+    }
+
+});
+
+// On phone, move when NO is tapped
+
+noBtn.addEventListener("click", function() {
+    moveNoButton();
+});
+
+
+// YES button action
+
+function sayYes() {
+
+    document.querySelector(".container").style.display = "none";
+
+    document.getElementById("success").style.display = "flex";
+
+}
+
+</script>
+
+</body>
+</html>
